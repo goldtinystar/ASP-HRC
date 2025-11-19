@@ -1,0 +1,13 @@
+﻿<div>
+    <h2>
+        Last 10 comments from {{ $ctrl.author }}...
+    </h2>
+
+    <div ng-repeat="comment in $ctrl.comments">
+        <p>{{ comment.body }}</p>
+        <p>
+            <a ng-href="/post/{{ comment.postId }}">go to post</a>
+        </p>
+        <hr />
+    </div>
+</div>

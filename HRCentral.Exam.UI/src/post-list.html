@@ -1,0 +1,17 @@
+﻿<div>
+    <h2>Latest Posts...</h2>
+    <div ng-repeat="post in $ctrl.posts" style="padding:10px; border: solid thin black; margin:10px;">
+        <h3>
+            <a ng-href="/post/{{ post.id }}">{{ post.title }}</a>
+        </h3>
+        <p>
+            {{ post.body }}
+        </p>
+        <p>
+            <a ng-href="/post/{{ post.id }}">{{ post.commentCount }} comments!</a>
+        </p>
+    </div>
+    <div>
+        Page X of Y
+    </div>
+</div>

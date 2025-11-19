@@ -1,0 +1,30 @@
+﻿<div>
+    <h2>{{ $ctrl.post.title }}</h2>
+    <p>
+        {{ $ctrl.post.body }}
+    </p>
+
+    <h3>Comments</h3>
+
+    <div ng-repeat="comment in $ctrl.post.comments">
+        <p><a ng-href="/author/{{ comment.author }}">{{ comment.author }}</a> on {{ comment.createdAt | date }} {{ comment.createdAt | date:"mediumTime" }}</p>
+        <p>{{ comment.body }}</p>
+        <hr/>
+    </div>
+
+    <div class="col-md-4">
+        <form ng-submit="$ctrl.create()">
+            <div class="mb-3">
+                <label class="form-label" for="author">Your name: </label>
+                <input name="author" class="form-control" type="text" ng-model="$ctrl.newComment.author" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="body">Comment: </label>
+                <textarea class="form-control" name="body" ng-model="$ctrl.newComment.body"></textarea>
+            </div>
+            <div class="mb-3">
+                <button type="submit" class="btn btn-primary">Submit</button>
+            </div>
+        </form>
+    </div>
+</div>

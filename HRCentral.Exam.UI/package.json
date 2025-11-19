@@ -1,0 +1,14 @@
+{
+    "dependencies": {
+        "angular": "^1.8.3",
+        "angular-route": "^1.8.3"
+    },
+    "devDependencies": {
+        "file-loader": "^6.2.0",
+        "webpack": "^5.102.1",
+        "webpack-cli": "^6.0.1"
+    },
+    "scripts": {
+        "dev": "webpack --config webpack.config.js --watch"
+    }
+}

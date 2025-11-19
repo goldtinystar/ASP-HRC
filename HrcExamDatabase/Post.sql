@@ -1,0 +1,7 @@
+﻿CREATE TABLE [dbo].[Post]
+(
+    [Id] INT NOT NULL PRIMARY KEY IDENTITY(1,1),
+    [Title] NVARCHAR(250) NOT NULL,
+    [Body] NVARCHAR(MAX) NOT NULL,
+    [CreatedAt] DATETIME NOT NULL
+)
