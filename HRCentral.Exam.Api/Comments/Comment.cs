@@ -9,7 +9,7 @@ namespace HRCentral.Exam.Api.Comments
         public string Author { get; set; }
         public DateTime CreatedAt { get; set; }
         public int PostId { get; set; }
-
         public virtual Post Post { get; set; }
+        public virtual ICollection<CommentAttachment> Attachments { get; set; } = new List<CommentAttachment>();
     }
 }

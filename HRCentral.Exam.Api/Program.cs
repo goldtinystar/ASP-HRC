@@ -1,4 +1,5 @@
 using HRCentral.Exam.Api.Data;
+using HRCentral.Exam.Api.Storage;
 using Microsoft.EntityFrameworkCore;
 
 namespace HRCentral.Exam.Api
@@ -26,18 +27,23 @@ namespace HRCentral.Exam.Api
                 options.AddPolicy("allowances", policy => policy.WithOrigins("https://localhost:7118", "http://localhost:5088").AllowAnyMethod().AllowAnyHeader());
             });
 
+            builder.Services.AddScoped<IFileStorage, LocalFileStorage>();
+
             var app = builder.Build();
 
             // Configure the HTTP request pipeline.
 
             app.UseCors("allowances");
 
-            app.UseHttpsRedirection();
+            if (!app.Environment.IsDevelopment())
+                app.UseHttpsRedirection();
 
             app.UseAuthorization();
             app.UseRouting();
 
             app.MapControllers();
+
+            app.MapGet("/", () => Results.Ok(new { message = "HRCentral Exam API", endpoints = new[] { "GET /Post", "GET /Post/{id}", "POST /Post/{postId}/comment" } }));
 
             app.Run();
         }

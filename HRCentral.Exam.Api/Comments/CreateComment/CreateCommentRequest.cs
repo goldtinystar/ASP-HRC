@@ -7,5 +7,7 @@ namespace HRCentral.Exam.Api.Comments.CreateComment
         public string Author { get; set; }
         public int PostId { get; set; }
         public string Body { get; set; }
+
+        public IFormFile? Attachment { get; set; }
     }
 }

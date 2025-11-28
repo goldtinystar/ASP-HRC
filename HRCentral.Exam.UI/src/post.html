@@ -9,7 +9,17 @@
     <div ng-repeat="comment in $ctrl.post.comments">
         <p><a ng-href="/author/{{ comment.author }}">{{ comment.author }}</a> on {{ comment.createdAt | date }} {{ comment.createdAt | date:"mediumTime" }}</p>
         <p>{{ comment.body }}</p>
-        <hr/>
+        <div ng-if="comment.attachments && comment.attachments.length > 0" style="margin-top: 10px;">
+            <strong>Attachments:</strong>
+            <ul style="list-style-type: none; padding-left: 0;">
+                <li ng-repeat="attachment in comment.attachments" style="margin: 5px 0;">
+                    <a ng-href="http://localhost:5058/attachment/{{ attachment.id }}" target="_blank" class="btn btn-sm btn-outline-primary">
+                        📎 {{ attachment.fileName }}
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <hr />
     </div>
 
     <div class="col-md-4">
@@ -21,6 +31,14 @@
             <div class="mb-3">
                 <label class="form-label" for="body">Comment: </label>
                 <textarea class="form-control" name="body" ng-model="$ctrl.newComment.body"></textarea>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="attachment">Attachment:</label>
+                <input id="attachment"
+                       name="attachment"
+                       type="file"
+                       class="form-control"
+                       onchange="angular.element(this).scope().$ctrl.onAttachmentChange(event)" />
             </div>
             <div class="mb-3">
                 <button type="submit" class="btn btn-primary">Submit</button>
