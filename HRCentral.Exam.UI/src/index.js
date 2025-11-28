@@ -5,7 +5,7 @@ import post from './post.js'
 import author from './author.js'
 
 const app = angular.module('exam', [angularRoute]);
-const baseUrl = 'https://localhost:7241'
+const baseUrl = 'http://localhost:5058'
 
 app.component('postList', postList);
 app.component('post', post);

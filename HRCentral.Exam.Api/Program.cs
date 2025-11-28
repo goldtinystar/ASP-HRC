@@ -23,7 +23,7 @@ namespace HRCentral.Exam.Api
 
             builder.Services.AddCors(options => 
             {
-                options.AddPolicy("allowances", policy => policy.WithOrigins("https://localhost:7118").AllowAnyMethod().AllowAnyHeader());
+                options.AddPolicy("allowances", policy => policy.WithOrigins("https://localhost:7118", "http://localhost:5088").AllowAnyMethod().AllowAnyHeader());
             });
 
             var app = builder.Build();
