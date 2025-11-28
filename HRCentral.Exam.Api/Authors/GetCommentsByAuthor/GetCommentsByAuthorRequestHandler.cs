@@ -24,8 +24,8 @@ namespace HRCentral.Exam.Api.Authors.GetPostsByAuthor
                     Author = c.Author,
                     Body = c.Body,
                     CreatedAt = c.CreatedAt,
-                    PostId = c.Id,
-                    Id = c.PostId
+                    PostId = c.PostId,
+                    Id = c.Id
                 }).ToListAsync()
             };
 
