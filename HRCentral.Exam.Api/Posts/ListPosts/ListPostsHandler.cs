@@ -17,13 +17,17 @@ namespace HRCentral.Exam.Api.Posts.ListPosts
 
         public async Task<ListPostsResponse> Handle(ListPostsRequest request, CancellationToken cancellationToken)
         {
-            var posts = await _db.Posts.Select(p => new Post
+            var posts = await _db.Posts
+                .AsNoTracking()
+                .Skip(_pageSize * request.Page)
+                .Take(_pageSize)
+                .Select(p => new Post
             {
                 Body = p.Body,
                 Title = p.Title,
                 Id = p.Id,
                 CreatedAt = p.CreatedAt,
-                CommentCount = CountComments(p.Comments)
+                CommentCount = p.Comments.Count()
             }).OrderByDescending(p => p.CreatedAt).ToListAsync();
 
             var response = new ListPostsResponse

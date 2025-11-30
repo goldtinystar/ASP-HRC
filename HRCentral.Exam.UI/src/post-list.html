@@ -12,6 +12,8 @@
         </p>
     </div>
     <div>
-        Page X of Y
+        <button ng-click="$ctrl.previous()" ng-disabled="$ctrl.page === 0">Previous</button>
+        <span>Page {{ $ctrl.page + 1 }} </span>
+        <button ng-click="$ctrl.next()" ng-disabled="!$ctrl.hasMore">Next</button>
     </div>
 </div>

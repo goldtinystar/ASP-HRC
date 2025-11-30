@@ -14,7 +14,8 @@ namespace HRCentral.Exam.Api.Comments
             _mediator = mediator;
         }
 
-        public async Task<IActionResult> Post(int postId, [FromBody]CreateCommentRequest comment)
+        [HttpPost]
+        public async Task<IActionResult> Post(int postId, [FromForm] CreateCommentRequest comment)
         {
             comment.PostId = postId;
 

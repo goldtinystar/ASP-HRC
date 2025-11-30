@@ -9,6 +9,8 @@ Project("{00D1A9C2-B5F0-4AF3-8072-F6C62B433612}") = "HrcExamDatabase", "HrcExamD
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HRCentral.Exam.UI", "HRCentral.Exam.UI\HRCentral.Exam.UI.csproj", "{4DDB0619-FD0C-47E4-ACEB-0095B780B16A}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "HRCentral.Exam.Api.Tests", "HRCentral.Exam.Api.Tests\HRCentral.Exam.Api.Tests.csproj", "{1ACC4BE7-B85B-B024-8D05-FE0B95548E18}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -29,6 +31,10 @@ Global
 		{4DDB0619-FD0C-47E4-ACEB-0095B780B16A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{4DDB0619-FD0C-47E4-ACEB-0095B780B16A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{4DDB0619-FD0C-47E4-ACEB-0095B780B16A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{1ACC4BE7-B85B-B024-8D05-FE0B95548E18}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{1ACC4BE7-B85B-B024-8D05-FE0B95548E18}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{1ACC4BE7-B85B-B024-8D05-FE0B95548E18}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{1ACC4BE7-B85B-B024-8D05-FE0B95548E18}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

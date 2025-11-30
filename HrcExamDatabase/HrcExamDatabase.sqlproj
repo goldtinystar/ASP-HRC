@@ -60,5 +60,6 @@
   <ItemGroup>
     <Build Include="Post.sql" />
     <Build Include="Comment.sql" />
+    <Build Include="CommentAttachment.sql" />
   </ItemGroup>
 </Project>
